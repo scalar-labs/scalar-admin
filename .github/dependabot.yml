@@ -2,8 +2,9 @@ version: 2
 updates:
   # For Docker, update the base image pinned in the Dockerfile on the default branch
   # When a new Dockerfile is added, add its directory to the "directories" list below
-  # Major version updates of the JRE base image are ignored because upgrading the Java runtime
-  # of the released image is a manual decision; the other base image updates are grouped into a single PR
+  # The Java major version is part of the JRE base image name (e.g., jre21), so Dependabot does not propose
+  # Java major version upgrades; upgrading the Java runtime of the released image is a manual change of
+  # the image name. The other base image updates are grouped into a single PR
   - package-ecosystem: "docker"
     groups:
       container images on branch main:
@@ -11,9 +12,6 @@ updates:
           - "*"
     directories:
       - "/"
-    ignore:
-      - dependency-name: "eclipse-temurin"
-        update-types: [ "version-update:semver-major" ]
     schedule:
       interval: "weekly"
       day: "monday"
